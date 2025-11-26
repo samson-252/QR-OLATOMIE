@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR UCAO-UP</title>
+
+<!-- CSS séparé -->
+<link rel="stylesheet" href="style.css">
+
+<!-- QR Code Styling Library -->
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+</head>
+<body>
+
+<div class="qr-container">
+    <h1>QR UCAO-UP</h1>
+
+    <!-- Cadre QR code -->
+    <div class="qr-box" id="qr"></div>
+
+    <!-- Bouton Télécharger -->
+    <button id="download" class="btn-download">Télécharger QR</button>
+
+    <!-- Note contact -->
+    <div class="contact-note">
+        <img src="whatsapp-icon.png" alt="WhatsApp" class="whatsapp-icon">
+        Scannez pour contacter UCAO-UP sur WhatsApp
+    </div>
+</div>
+
+<script>
+const qrCode = new QRCodeStyling({
+    width: 350,
+    height: 350,
+    type: "canvas",
+    data: "https://wa.me/22950575795",
+    dotsOptions: {
+        color: "#1DAA55",
+        type: "rounded"
+    },
+    backgroundOptions: {
+        color: "#FFFFFF"
+    },
+    image: "logo.jpg",
+    imageOptions: {
+        crossOrigin: "anonymous",
+        hideBackgroundDots: true,
+        imageSize: 0.25,
+        borderRadius: 9999
+    }
+});
+
+// Ajouter le QR dans le conteneur
+qrCode.append(document.getElementById("qr"));
+
+// Télécharger QR en PNG
+document.getElementById("download").addEventListener("click", () => {
+    qrCode.download({ name: "QR_UCAO_UP", extension: "png" });
+});
+</script>
+
+</body>
+</html>
